@@ -1,4 +1,4 @@
-from http.client import HTTPException
+from starlette.exceptions import HTTPException
 from starlette.applications import Starlette
 from starlette.responses import Response
 from starlette.routing import Route
@@ -8,8 +8,8 @@ MAX_DOWNLOAD_SIZE = 100_000_000
 def validate_size(size):
     # validate that the size is valid
     try:
-        size = int(request.path_params["size"])
-    except (KeyError, TypeError, ValueError):
+        size = int(size)
+    except (TypeError, ValueError):
         raise HTTPException(status_code=400, detail="Size must be integer")
 
     if size < 0:
@@ -22,7 +22,7 @@ def validate_size(size):
     return size
 
 async def download(request):
-    size = validate_size(request)
+    size = validate_size(request.path_params["size"])
     data = b"X" * size
     return Response(data, media_type="application/octet-stream")
 
