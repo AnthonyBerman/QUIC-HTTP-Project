@@ -1,4 +1,5 @@
-QUIC / HTTP/3 vs. HTTP/2 — CSE 3461 Group Project 2
+# QUIC / HTTP/3 vs. HTTP/2 — CSE 3461 Group Project 2
+
 A Python networking demonstration that transfers real data over HTTP/2 (TCP) and HTTP/3 (QUIC over UDP). The client measures download times for multiple file sizes, including concurrent requests.
 Files
 
