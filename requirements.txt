@@ -1,0 +1,5 @@
+aioquic
+httpx[http2]
+hypercorn[h3]
+starlette
+trustme
