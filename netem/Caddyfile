@@ -1,0 +1,9 @@
+{
+	admin off
+	auto_https disable_redirects
+}
+
+https://server:8444 {
+	tls /certs/server.pem /certs/server.key
+	reverse_proxy 127.0.0.1:8000
+}

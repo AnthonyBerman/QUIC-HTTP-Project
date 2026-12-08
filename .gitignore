@@ -6,3 +6,4 @@ server.key
 client.pem
 .env
 .vscode/
+netem/results_demo.csv
